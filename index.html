@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>給親愛的爸媽 - 聖誕快樂</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="snow-container"></div>
+
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <div class="selection-container" id="selection-screen">
+        <h1 class="main-title">🎄 Merry Christmas 🎄<br><span class="subtitle">請查收聖誕卡片</span></h1>
+        
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="我的照片">
+        </div>
+        <button id="music-btn" class="music-control-btn" onclick="toggleMusic()">
+            🎵 點我開啟聖誕音樂
+        </button>
+        
+        <br><br>
+
+        <button class="envelope-btn dad-btn" onclick="openLetter('dad')">
+            🎅 給爸爸的卡片
+        </button>
+        
+        <button class="envelope-btn mom-btn" onclick="openLetter('mom')">
+            🤶 給媽媽的卡片
+        </button>
+    </div>
+
+    <div class="letter-container" id="letter-card">
+        <div class="letter-content">
+            <h2 id="letter-title">標題</h2>
+            
+            <div id="letter-body"></div>
+            
+            <div class="ps-note">
+                <span class="highlight">P.S.</span> 藍芽喇叭是聖誕禮物 🎁<br>希望能陪你們聽聽音樂！🎵
+            </div>
+
+            <button class="back-btn" onclick="closeLetter()">返回</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* =========================================
+   1. 全域設定 & 背景
+   ========================================= */
+body {
+    font-family: 'Ma Shan Zheng', cursive, 'Microsoft JhengHei';
+    margin: 0;
+    padding: 0;
+    /* 預設背景：聖誕夜深青色 */
+    background-color: #0f3d3e; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* 防止背景滑動 */
+    transition: background-color 1.5s ease;
+    color: white;
+}
+
+/* =========================================
+   2. 純 CSS 下雪特效
+   ========================================= */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image: 
+        radial-gradient(4px 4px at 100px 50px, #fff , transparent), 
+        radial-gradient(6px 6px at 200px 150px, #fff, transparent), 
+        radial-gradient(3px 3px at 300px 250px, #fff 50%, transparent), 
+        radial-gradient(4px 4px at 400px 350px, #fff 50%, transparent), 
+        radial-gradient(6px 6px at 500px 100px, #fff 50%, transparent), 
+        radial-gradient(3px 3px at 50px 200px, #fff 50%, transparent), 
+        radial-gradient(4px 4px at 150px 300px, #fff 50%, transparent), 
+        radial-gradient(6px 6px at 250px 400px, #fff 50%, transparent), 
+        radial-gradient(6px 6px at 350px 500px, #fff 50%, transparent);
+    background-size: 650px 650px;
+    animation: snow 10s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes snow {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: 0 650px, 0 650px, 0 650px, 0 650px, 0 650px, 0 650px, 0 650px, 0 650px, 0 650px; }
+}
+
+/* =========================================
+   3. 入口畫面
+   ========================================= */
+.selection-container {
+    text-align: center;
+    z-index: 10;
+    transition: opacity 0.5s ease;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.main-title {
+    color: #fff;
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #f1c40f, 0 0 20px #e67e22;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #f1c40f;
+    display: block;
+    margin-top: 10px;
+}
+
+/* 音樂播放按鈕樣式 */
+.music-control-btn {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Ma Shan Zheng', cursive;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-control-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* 音樂播放中的樣式 */
+.music-control-btn.playing {
+    border-color: #f1c40f;
+    color: #f1c40f;
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.5);
+    background-color: rgba(241, 196, 15, 0.1);
+}
+
+/* 信封按鈕樣式 */
+.envelope-btn {
+    padding: 20px 50px;
+    margin: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 50px;
+    border: 3px solid #f1c40f;
+    color: white;
+    font-family: 'Ma Shan Zheng', cursive;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    min-width: 220px;
+}
+
+.envelope-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #f1c40f;
+}
+
+.dad-btn { background: linear-gradient(45deg, #1e3c72, #2a5298); }
+.mom-btn { background: linear-gradient(45deg, #c0392b, #e74c3c); }
+
+/* =========================================
+   4. 信紙容器 (含捲軸功能)
+   ========================================= */
+.letter-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 85%;
+    max-width: 550px;
+    
+    /* 限制高度 + 捲動功能 */
+    max-height: 90vh;
+    overflow-y: auto;
+    
+    background: #fffdf0;
+    padding: 50px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    border-radius: 10px;
+    z-index: 20;
+    
+    border: 2px solid #b08d55; 
+    outline: 6px solid #fffdf0;
+    outline-offset: -12px;
+    box-sizing: border-box;
+}
+
+/* 美化捲軸 */
+.letter-container::-webkit-scrollbar { width: 8px; }
+.letter-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; margin: 10px 0; }
+.letter-container::-webkit-scrollbar-thumb { background: #b08d55; border-radius: 4px; }
+
+.letter-container.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto;
+}
+
+/* =========================================
+   5. 信紙內容
+   ========================================= */
+.letter-content h2 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px dashed #ccc;
+    padding-bottom: 15px;
+}
+
+.letter-content p {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+/* P.S. 備註區 */
+.ps-note {
+    font-size: 1.1rem;
+    color: #555;
+    margin-top: 40px;
+    background-color: #fcf3cf;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #f1c40f;
+}
+
+.highlight {
+    color: #c0392b;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* 返回按鈕 */
+.back-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 35px;
+    background: #27ae60;
+    border: none;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background 0.3s;
+}
+
+.back-btn:hover { background: #2ecc71; }
+
+.fade-out { opacity: 0; pointer-events: none; }
+
+/* =========================================
+   6. 📱 手機版 RWD 設定
+   ========================================= */
+@media (max-width: 768px) {
+    .main-title { font-size: 2.2rem; margin-bottom: 20px; }
+    .subtitle { font-size: 1.4rem; }
+    
+    .music-control-btn { font-size: 1rem; padding: 8px 20px; margin-bottom: 20px; }
+
+    .envelope-btn {
+        width: 100%; max-width: 300px; margin: 10px auto;
+        display: block; font-size: 1.4rem;
+    }
+
+    .letter-container { width: 85%; padding: 30px 20px; max-height: 80vh; }
+    .letter-content h2 { font-size: 1.8rem; }
+    .letter-content p { font-size: 1.2rem; }
+    .ps-note { font-size: 1rem; }
+}
+/* --- 首頁圓形照片樣式 --- */
+.photo-frame {
+    width: 180px;            /* 照片寬度 */
+    height: 180px;           /* 照片高度 (跟寬度一樣就會是正圓) */
+    margin: 20px auto;       /* 上下留白，左右置中 */
+    border-radius: 50%;      /* 變成圓形 */
+    border: 4px solid #fff;  /* 內圈白色邊框 */
+    outline: 4px solid #f1c40f; /* 外圈金色邊框 */
+    overflow: hidden;        /* 超出圓形的部分切掉 */
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.5); /* 金色發光陰影 */
+    
+    /* 讓照片有一個微微浮動的動畫 */
+    animation: float 3s ease-in-out infinite; 
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 確保照片填滿圓形且不變形 */
+}
+
+/* 微微浮動的動畫設定 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); } /* 往上浮 10px */
+    100% { transform: translateY(0px); }
+}
+
+/* --- 手機版調整 --- */
+@media (max-width: 768px) {
+    /* 手機上照片稍微縮小一點，避免佔太多位子 */
+    .photo-frame {
+        width: 150px;
+        height: 150px;
+        margin: 15px auto;
+    }
+}
